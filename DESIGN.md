@@ -35,8 +35,8 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 - **EB Garamond** (i kurzíva) – běžný text, text na papíře kurzívou
 
 ## Motivy
-- Vinná réva (list, hrozen, úponky), zlatá linková kresba, tah 1.15, kulaté konce, `currentColor`.
-  - pozadí stránky: réva v pravém horním rohu, krytí .55
+- Vinná réva (list, hrozen, úponky), zlatá rytinová kresba, tahy 0.4–0.85, kulaté konce, `currentColor`.
+  - pozadí stránky: réva v pravém horním rohu, krytí .75
 - kresba Vinařství Válkovi (`vinarstvi.webp`, průhledná, tahy `#540404`): panorama u spodní hrany, krytí .5;
   na papíře ani na obálce není, ať to není přeplácané
   - vnitřek obálky: krytí .8
@@ -53,7 +53,8 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 - zavírání: papír dovnitř 0,9 s, chlopeň od 0,75 s, pečeť od 1,35 s (třída `.is-closing`)
 - boční díly kapsy vedou z horních rohů (otvor je celý pod chlopní, zavřená obálka neukazuje vnitřek)
 - otvor má rovné dno ve 48 % výšky (x 35–65 %), tam navazuje spodní díl s rovnou horní hranou; podle náčrtu páru
-- réva: v rohu stránky a na papíře větev `#vetev` (visí dolů), hrozen `#strapec` generuje `tools/hrozen.py`
+- réva: rytinový styl (zoubkované listy se žilnatinou, šrafované bobule, kůra), v rohu stránky a na papíře `#vetev`, vše generuje `tools/reva.py`
+- na papíře nad jmény „Save the date“ (Cormorant Garamond 500, verzálky, vínová, po stranách zlaté linky)
 - zavřený papír je `visibility: hidden` a schovaný v kapse; `.card-slot` ho ořezává na spodní hraně obálky
 - přechody papíru a celku patří jen k `.is-open` (jinak se spouští i při změně velikosti okna)
 - otevřená chlopeň zajíždí 2 px za horní hranu obálky (proti proužku v ohybu)

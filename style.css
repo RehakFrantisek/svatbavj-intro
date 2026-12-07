@@ -56,7 +56,7 @@ h1, p { margin: 0; font-weight: 400; }
   width: clamp(170px, 26vw, 340px);
   aspect-ratio: 240 / 300;
   color: var(--zlato);
-  opacity: .55;
+  opacity: .75;
   pointer-events: none;
 }
 .vine--r { right: -8px; top: -6px; width: clamp(190px, 30vw, 390px); aspect-ratio: 300 / 230; }
@@ -113,7 +113,7 @@ h1, p { margin: 0; font-weight: 400; }
   position: relative;
   width: 88%;
   margin: 0 auto calc(var(--eh) * .09);
-  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .68);
+  padding: clamp(1.5rem, 5vw, 2rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .68);
   text-align: center;
   color: #141012;
   background: var(--karta) var(--noise);
@@ -153,12 +153,30 @@ h1, p { margin: 0; font-weight: 400; }
 .card__motif--br { right: -14%; bottom: -6%; transform: rotate(-12deg); }
 .card > :not(.card__motif) { position: relative; }
 
+/* „Save the date“: drobný nadpis nad jmény mezi dvěma zlatými linkami */
+.card__std {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9em;
+  margin-bottom: .7rem;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(.84rem, 3.5vw, 1.05rem);
+  letter-spacing: .36em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--akcent);
+}
+.card__std::before, .card__std::after { content: ''; width: 2.2em; height: 1px; background: color-mix(in srgb, var(--zlato) 70%, transparent); }
+.card__std::after { margin-left: -.36em; }   /* srovná mezeru za posledním prostrkaným písmenem */
+
 /* jména jsou obrázek vykreslený z Andasie (tools/jmena.py) */
 .card__names { margin: 0 0 .9rem; }
-.card__names img { display: block; width: 100%; max-width: 25rem; height: auto; margin: 0 auto; }
+.card__names img { display: block; width: 100%; max-width: 23rem; height: auto; margin: 0 auto; }
 .card__date {
   font-family: var(--display);
-  font-size: clamp(1.9rem, 8vw, 2.7rem);
+  font-size: clamp(1.7rem, 7.2vw, 2.4rem);
   line-height: 1;
   font-variant-numeric: lining-nums;
   margin-bottom: .55em;
