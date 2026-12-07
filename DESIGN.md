@@ -28,8 +28,9 @@ Obálka: dlaždice `paper.webp` (zrno, mraky, vlákna; 256 px), světlé hrany p
 Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý přes barvu.
 
 ## Písma (Google Fonts)
-- **Andasia** (Din Studio, jen osobní použití) – jména a monogram na pečeti. Na web jdou jen obrázky
-  `jmena.webp`, `monogram.webp` z `tools/jmena.py`; soubor fontu se do repa necommituje
+- **Parfumerie Script** (Typesenses, komerční) – jména na papíře a v náhledu odkazu
+- **Andasia** (Din Studio, jen osobní použití) – monogram na pečeti. Na web jdou jen obrázky
+  `jmena.webp`, `monogram.webp` z `tools/jmena.py`; soubory fontů se do repa necommitují
 - **Cormorant Garamond** 400/500 – datum (lining čísla), místo verzálkami s prostrkáním .2em
 - **EB Garamond** (i kurzíva) – běžný text, text na papíře kurzívou
 

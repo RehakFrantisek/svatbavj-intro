@@ -9,7 +9,7 @@ Bez JS je papír rovnou venku. Při `prefers-reduced-motion` se obálka otevře 
 | `index.html` | stránka. Texty papíru jsou v bloku `ÚDAJE NA PAPÍRU` |
 | `style.css` | vzhled (barvy jako proměnné nahoře) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | ikonka (vosková pečeť s VJ) |
-| `jmena.webp`, `monogram.webp` | jména a monogram z Andasie, generuje `tools/jmena.py` (změna jmen = přegenerovat) |
+| `jmena.webp`, `monogram.webp` | jména (Parfumerie Script) a monogram (Andasia), generuje `tools/jmena.py` (změna jmen = přegenerovat) |
 | `pecet.webp` | zlatá vosková pečeť s monogramem, generuje `tools/pecet.py` |
 | `paper.webp` | papírová textura obálky |
 | `vinarstvi.webp` | kresba vinařství na pozadí (průhledná) |
