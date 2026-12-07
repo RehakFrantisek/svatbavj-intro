@@ -61,7 +61,7 @@ h1, p { margin: 0; font-weight: 400; }
 }
 .vine--r { right: -8px; top: -6px; width: clamp(190px, 30vw, 390px); aspect-ratio: 300 / 230; }
 /* na mobilu je réva velká a částečně zajíždí za obálku a papír */
-@media (max-width: 600px) { .vine--r { right: -22px; top: -4px; width: 96vw; } }
+@media (max-width: 600px) { .vine--r { right: -18px; top: -4px; width: 76vw; } }
 
 /* kresba Vinařství Válkovi: panorama u spodní hrany, pod obálkou.
    Šířka se řídí volným místem pod zavřenou obálkou, aby nezasahovala do obálky. */
