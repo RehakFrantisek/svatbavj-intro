@@ -24,7 +24,8 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 | text | `#141012` na kartě, `#241618` jinde | tlumený `#6A5356` |
 | akcent | `#540404` | nápověda pod obálkou, focus |
 
-Šum („papírová“ textura): SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý přes barvu.
+Obálka: dlaždice `paper.webp` (zrno, mraky, vlákna; 256 px), světlé hrany přehybů; kapsu překrývá `.env__grain` s maskou ve tvaru cest.
+Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý přes barvu.
 
 ## Písma (Google Fonts)
 - **Pinyon Script** – jména a monogram na pečeti
