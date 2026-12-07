@@ -63,3 +63,4 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 ## Ikonka a náhled
 - favicon: pečeť s „VJ“ v Georgia kurzívou (krasopis v ikonce nejde načíst)
 - og.png 1200×630: vlevo „Pozvánka na svatbu / Valerie & Josef / 26 | 06 | 2027“, vpravo zavřená obálka
+- anglická verze `en/` (generuje `tools/en.py`): místo dvou vět zlatá ozdoba `#ozdoba` a „Invitation to follow“ (EB Garamond kurzíva, vínová); díky menšímu množství textu větší jména a datum (`:lang(en)`)

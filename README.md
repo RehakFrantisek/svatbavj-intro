@@ -12,6 +12,7 @@ Bez JS je papír rovnou venku. Při `prefers-reduced-motion` se obálka otevře 
 | `jmena.webp`, `monogram.webp` | jména (Parfumerie Script) a monogram (Andasia), generuje `tools/jmena.py` (změna jmen = přegenerovat) |
 | `pecet.webp` | zlatá vosková pečeť s monogramem, generuje `tools/pecet.py` |
 | réva v kresbě | symboly `#reva` a `#vetev` v `index.html`, generuje `tools/reva.py` |
+| `en/index.html` | anglická verze (svatbavj.cz/en/), generuje `tools/en.py` z `index.html` – po každé změně `index.html` spustit znovu |
 | `paper.webp` | papírová textura obálky |
 | `vinarstvi.webp` | kresba vinařství na pozadí (průhledná) |
 | `og.png` | náhled odkazu 1200×630 (WhatsApp, Messenger, iMessage, e-mail) |
