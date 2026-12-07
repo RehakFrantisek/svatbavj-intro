@@ -46,7 +46,7 @@ h1, p { margin: 0; font-weight: 400; }
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: 3.5rem 0 4.5rem;
+  padding: 2.5rem 0 3rem;
   overflow: hidden;
 }
 
@@ -59,7 +59,7 @@ h1, p { margin: 0; font-weight: 400; }
   opacity: .55;
   pointer-events: none;
 }
-.vine--r { right: -40px; top: -20px; transform: scaleX(-1) rotate(160deg); }
+.vine--r { right: -8px; top: -6px; width: clamp(190px, 30vw, 390px); aspect-ratio: 300 / 230; }
 
 /* kresba Vinařství Válkovi: panorama u spodní hrany, pod obálkou.
    Šířka se řídí volným místem pod zavřenou obálkou, aby nezasahovala do obálky. */
@@ -113,7 +113,7 @@ h1, p { margin: 0; font-weight: 400; }
   position: relative;
   width: 88%;
   margin: 0 auto calc(var(--eh) * .09);
-  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .56);
+  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .74);
   text-align: center;
   color: #141012;
   background: var(--karta) var(--noise);
@@ -149,8 +149,8 @@ h1, p { margin: 0; font-weight: 400; }
   opacity: .17;
   pointer-events: none;
 }
-.card__motif--tl { left: -14%; top: -10%; transform: rotate(150deg); }
-.card__motif--br { right: -14%; bottom: -6%; transform: rotate(-24deg); }
+.card__motif--tl { left: -6%; top: -1%; aspect-ratio: 300 / 230; transform: scaleX(-1); }
+.card__motif--br { right: -14%; bottom: -6%; transform: rotate(-12deg); }
 .card > :not(.card__motif) { position: relative; }
 
 /* jména jsou obrázek vykreslený z Andasie (tools/jmena.py) */
@@ -192,16 +192,16 @@ h1, p { margin: 0; font-weight: 400; }
   pointer-events: none;
 }
 .pk-side { fill: var(--obalka-2); }
-.pk-side--r { fill: color-mix(in srgb, var(--obalka-2) 92%, #000); }
 .pk-bottom { fill: var(--obalka); }
 /* světlá hrana přehybu */
-.env__pocket path, .flap__edge polyline { stroke: rgb(255 220 200 / .13); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.env__pocket .pk-bottom, .env__pocket polyline, .flap__edge polyline { stroke: rgb(255 220 200 / .13); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 .flap__edge { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env__pocket polyline { fill: none; }
 .flap__edge polyline { fill: none; stroke-width: 2.4px; }
 
 /* textura přes kapsu: tvarem odpovídá cestám v .env__pocket */
 .env__grain {
-  --kapsa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 34Q2 34 4 35.5L45 61Q48 63.5 45 66L0 100Z'/%3E%3Cpath d='M100 34Q98 34 96 35.5L55 61Q52 63.5 55 66L100 100Z'/%3E%3Cpath d='M0 100 46 55Q50 51 54 55L100 100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  --kapsa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 50 42 50 60 0 100Z'/%3E%3Cpath d='M100 0 50 42 50 60 100 100Z'/%3E%3Cpath d='M0 100 46 55Q50 51 54 55L100 100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   position: absolute;
   inset: auto 0 0 0;
   height: var(--eh);
@@ -211,6 +211,24 @@ h1, p { margin: 0; font-weight: 400; }
   -webkit-mask: var(--kapsa);
           mask: var(--kapsa);
 }
+
+/* stín zavřené chlopně na bočních dílech; po otevření zmizí */
+.env__flap-shadow {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(var(--eh) * .6);
+  bottom: calc(var(--eh) * .4);
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  fill: rgb(0 0 0 / .45);
+  filter: blur(4px);
+  clip-path: inset(0 0 -20px 0);
+  transition: opacity .25s ease .4s;
+}
+.is-open .env__flap-shadow { opacity: 0; transition: opacity .2s ease; }
+.is-closing .env__flap-shadow { transition: opacity .3s ease 1.25s; }
 
 .env__flap {
   position: absolute;
@@ -283,7 +301,7 @@ h1, p { margin: 0; font-weight: 400; }
 .is-open .env__hit { pointer-events: none; }
 .is-open .env__hit span {
   pointer-events: auto;
-  clip-path: polygon(0 0, 6% 0, 6% 37%, 50% 63%, 94% 37%, 94% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 6% 5%, 50% 42%, 94% 5%, 100% 0, 100% 100%, 0 100%);
 }
 
 /* zavírání v opačném pořadí: papír zajede dovnitř, pak se přiklopí chlopeň a naskočí pečeť */

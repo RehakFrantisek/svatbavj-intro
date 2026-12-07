@@ -51,6 +51,8 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 - otevření (celkem 1,65 s): chlopeň `rotateX(180deg)` 0,65 s; od 0,55 s papír vyjede z kapsy (1,1 s) a celek zároveň sjede dolů
 - klikatelná je celá obálka (`.env__hit`), pečeť má hover efekt; po otevření se klikem na obálku nebo papír zavře
 - zavírání: papír dovnitř 0,9 s, chlopeň od 0,75 s, pečeť od 1,35 s (třída `.is-closing`)
+- boční díly kapsy vedou z horních rohů (otvor je celý pod chlopní, zavřená obálka neukazuje vnitřek)
+- réva: v rohu stránky a na papíře větev `#vetev` (visí dolů), hrozen `#strapec` generuje `tools/hrozen.py`
 - zavřený papír je `visibility: hidden` a schovaný v kapse; `.card-slot` ho ořezává na spodní hraně obálky
 - přechody papíru a celku patří jen k `.is-open` (jinak se spouští i při změně velikosti okna)
 - otevřená chlopeň zajíždí 2 px za horní hranu obálky (proti proužku v ohybu)

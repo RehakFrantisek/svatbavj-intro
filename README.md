@@ -11,6 +11,7 @@ Bez JS je papír rovnou venku. Při `prefers-reduced-motion` se obálka otevře 
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | ikonka (vosková pečeť s VJ) |
 | `jmena.webp`, `monogram.webp` | jména (Parfumerie Script) a monogram (Andasia), generuje `tools/jmena.py` (změna jmen = přegenerovat) |
 | `pecet.webp` | zlatá vosková pečeť s monogramem, generuje `tools/pecet.py` |
+| hrozen v kresbě révy | linkový hrozen v `index.html`, generuje `tools/hrozen.py` |
 | `paper.webp` | papírová textura obálky |
 | `vinarstvi.webp` | kresba vinařství na pozadí (průhledná) |
 | `og.png` | náhled odkazu 1200×630 (WhatsApp, Messenger, iMessage, e-mail) |
