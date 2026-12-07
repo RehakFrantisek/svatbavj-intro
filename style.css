@@ -129,7 +129,7 @@ h1, p { margin: 0; font-weight: 400; }
   transform: none;
   transition: transform 1.1s var(--ease-io) .55s, visibility 0s linear .55s;
 }
-.card:focus { outline: none; }
+.js .is-open .card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* tenký zlatý rámeček */
 .card::before {

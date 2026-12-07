@@ -1,6 +1,6 @@
 # svatbavj.cz – úvodní pozvánka (Valerie & Josef, 26. 6. 2027)
 
-Statická stránka, nic se nebuilduje. Zavřená obálka s voskovou pečetí: po klepnutí kamkoli na obálku se otevře chlopeň a vyjede papír; dalším klepnutím na obálku (ne na papír) se zase zavře.
+Statická stránka, nic se nebuilduje. Zavřená obálka s voskovou pečetí: po klepnutí kamkoli na obálku se otevře chlopeň a vyjede papír; dalším klepnutím na obálku nebo na papír se zase zavře.
 Bez JS je papír rovnou venku. Při `prefers-reduced-motion` se obálka otevře bez animace.
 
 ## Soubory
