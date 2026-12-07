@@ -72,6 +72,7 @@
     </div>
 
     <!-- ============ ÚDAJE NA PAPÍRU – upravit zde ============ -->
+    <div class="card-slot">
     <article class="card">
       <svg class="card__motif card__motif--tl" aria-hidden="true" focusable="false"><use href="#reva"/></svg>
       <svg class="card__motif card__motif--br" aria-hidden="true" focusable="false"><use href="#reva"/></svg>
@@ -87,6 +88,7 @@
         <p>Oficiální pozvánku na&nbsp;svatbu s&nbsp;podrobnějšími informacemi obdržíte následně.</p>
       </div>
     </article>
+    </div>
     <!-- ======================================================== -->
 
     <svg class="env__pocket" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -127,7 +129,7 @@
     if (reduce) letter.classList.add('is-static');
     letter.classList.add('is-open');
     letter.querySelector('.card').setAttribute('tabindex', '-1');
-    setTimeout(() => letter.querySelector('.card').focus({ preventScroll: true }), reduce ? 0 : 1200);
+    setTimeout(() => letter.querySelector('.card').focus({ preventScroll: true }), reduce ? 0 : 2500);
   });
 })();
 </script>

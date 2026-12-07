@@ -70,7 +70,7 @@ h1, p { margin: 0; font-weight: 400; }
   margin-top: max(0px, calc(var(--eh) * .6 + 46px - var(--lift)));
   perspective: 1400px;
   transform: translateY(calc(max(var(--lift), var(--eh) * .6 + 46px) * -.5));
-  transition: transform 1.1s var(--ease-io) .35s;
+  transition: transform 1.5s var(--ease-io) .95s;
 }
 .letter.is-open { transform: none; }
 .letter.is-static, .letter.is-static * { transition: none !important; }
@@ -88,9 +88,15 @@ h1, p { margin: 0; font-weight: 400; }
 .env__liner { position: absolute; width: 46%; left: 27%; top: -6%; color: var(--zlato); opacity: .8; }
 
 /* ================================================= PAPÍR */
-.card {
+/* ořez na spodní hraně obálky, aby papír nikdy nepřečuhoval pod ní (nahoru a do stran neřeže) */
+.card-slot {
   position: relative;
   z-index: 2;
+  display: flow-root;
+  clip-path: inset(-100vh -60px 0 -60px);
+}
+.card {
+  position: relative;
   width: 88%;
   margin: 0 auto calc(var(--eh) * .09);
   padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .56);
@@ -99,11 +105,11 @@ h1, p { margin: 0; font-weight: 400; }
   background: var(--karta) var(--noise);
   box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 28px -12px rgb(0 0 0 / .35);
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(calc(var(--eh) * .42)) scale(.97);
-  transition: transform 1.15s var(--ease-out) .55s, opacity .5s ease .55s;
+  /* zavřeno: horní hrana je 65 % pod horní hranou obálky, tedy celý schovaný v kapse */
+  transform: translateY(calc(var(--lift) + var(--eh) * .65));
+  transition: transform 1.5s var(--ease-io) .95s;
 }
-.is-open .card { opacity: 1; transform: none; }
+.is-open .card { transform: none; }
 .card:focus { outline: none; }
 
 /* tenký zlatý rámeček */

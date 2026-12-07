@@ -45,8 +45,9 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 ## Rozměry a animace
 - obálka: šířka `min(92vw, 540px)`, výška 0,66 × šířka; chlopeň 0,6 × výška
 - pečeť: `clamp(60px, 15vw, 78px)`, sedí na špičce chlopně
-- otevření: chlopeň `rotateX(180deg)` 0,95 s, papír vyjede 1,15 s se zpožděním 0,55 s, celek sjede dolů 1,1 s
-- easing: `cubic-bezier(.65, 0, .35, 1)` (chlopeň), `cubic-bezier(.22, .9, .3, 1)` (papír)
+- otevření: chlopeň `rotateX(180deg)` 0,95 s; teprve pak papír vyjede z kapsy (1,5 s) a celek zároveň sjede dolů
+- papír začíná celý schovaný v kapse, je neprůhledný a `.card-slot` ho ořezává na spodní hraně obálky
+- easing: `cubic-bezier(.65, 0, .35, 1)` (chlopeň, papír i posun celku)
 
 ## Ikonka a náhled
 - favicon: pečeť s „VJ“ v Georgia kurzívou (krasopis v ikonce nejde načíst)
