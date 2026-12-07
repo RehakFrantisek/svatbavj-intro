@@ -1,12 +1,11 @@
 /* svatbavj.cz – úvodní pozvánka (obálka s pečetí, ze které vyjede papír).
-   Barvy = paleta „vino“ ze šablony Vínová obálka, pozadí přesně rgb(86, 16, 24). */
+   Pudrové pozadí, vínová obálka (rgb(86, 16, 24)), zlatá pečeť. */
 
 :root {
-  --pozadi: #561018;
-  --pozadi-hluboke: #3D0A12;
-  --obalka: #EAD5CD;
-  --obalka-2: #E0C6BC;
-  --obalka-3: #D3B4A9;
+  --pozadi: #EAD5CD;
+  --obalka: #661521;      /* přední díl a chlopeň */
+  --obalka-2: #561018;    /* boční díly */
+  --obalka-3: #3D0A12;    /* vnitřek a rub chlopně */
   --zlato: #B48A3C;
   --zlato-svetle: #D9B76E;
   --papir: #FBF8F4;
@@ -33,13 +32,13 @@ body {
   font-family: var(--serif);
   color: var(--text);
   background:
-    radial-gradient(120% 80% at 50% 40%, transparent 40%, rgb(0 0 0 / .28) 100%),
+    radial-gradient(120% 80% at 50% 40%, rgb(255 255 255 / .35), transparent 45%, rgb(86 16 24 / .10) 100%),
     var(--pozadi) var(--noise);
   -webkit-font-smoothing: antialiased;
 }
 svg { display: block; }
 h1, p { margin: 0; font-weight: 400; }
-:focus-visible { outline: 2px solid var(--zlato-svetle); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--akcent); outline-offset: 4px; }
 
 .scene {
   position: relative;
@@ -56,7 +55,7 @@ h1, p { margin: 0; font-weight: 400; }
   width: clamp(170px, 26vw, 340px);
   aspect-ratio: 240 / 300;
   color: var(--zlato);
-  opacity: .3;
+  opacity: .55;
   pointer-events: none;
 }
 .vine--l { left: -40px; bottom: -30px; transform: rotate(14deg); }
@@ -81,7 +80,7 @@ h1, p { margin: 0; font-weight: 400; }
   border-radius: 0 0 6px 6px;      /* nahoře ostré, navazuje na ně chlopeň */
   clip-path: inset(0 -80px -80px -80px);   /* stín jen dolů a do stran, jinak dělá proužek na chlopni */
   background: var(--obalka-3) var(--noise);
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / .55), 0 8px 18px -8px rgb(0 0 0 / .35);
+  box-shadow: 0 30px 60px -20px rgb(61 10 18 / .45), 0 8px 18px -8px rgb(61 10 18 / .3);
   overflow: hidden;
   z-index: 1;
 }
@@ -249,12 +248,12 @@ h1, p { margin: 0; font-weight: 400; }
   font-style: italic;
   font-size: 1.05rem;
   letter-spacing: .02em;
-  color: color-mix(in srgb, var(--papir) 80%, transparent);
+  color: var(--akcent);
   transition: opacity .4s ease;
   animation: hint 2.6s ease-in-out infinite;
 }
 .is-open .hint { opacity: 0; animation: none; }
-@keyframes hint { 50% { opacity: .55; } }
+@keyframes hint { 50% { opacity: .7; } }
 
 /* bez JS: papír rovnou venku, bez pečeti */
 .no-js .seal--btn, .no-js .hint { display: none; }

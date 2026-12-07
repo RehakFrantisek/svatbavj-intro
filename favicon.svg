@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#A3303F"/><stop offset=".55" stop-color="#7B1828"/><stop offset="1" stop-color="#3D0A12"/></radialGradient></defs>
+  <defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#F6E0A0"/><stop offset=".55" stop-color="#C79F4E"/><stop offset="1" stop-color="#8A6526"/></radialGradient></defs>
   <path d="M98.5 50.0Q98.5 50.0 95.2 57.6Q91.8 65.2 89.7 73.4Q87.5 81.5 79.8 84.8Q72.0 88.1 65.1 92.2Q58.2 96.3 50.3 94.3Q42.5 92.3 34.3 92.0Q26.0 91.6 20.4 85.6Q14.8 79.6 11.9 72.2Q9.1 64.9 5.1 57.4Q1.0 50.0 4.4 42.3Q7.7 34.6 10.5 26.9Q13.2 19.1 20.6 15.5Q28.0 11.9 34.9 7.6Q41.8 3.2 49.8 4.5Q57.8 5.7 66.0 6.8Q74.3 8.0 78.6 15.2Q82.9 22.4 88.6 28.1Q94.2 33.9 96.3 42.0Z" fill="url(#g)"/>
-  <circle cx="50" cy="50" r="34" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2.6"/>
-  <text x="50" y="51" text-anchor="middle" dominant-baseline="central" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="36" fill="#F4E6D6" fill-opacity=".9">VJ</text>
+  <circle cx="50" cy="50" r="34" fill="none" stroke="#5A3A08" stroke-opacity=".4" stroke-width="2.6"/>
+  <text x="50" y="51" text-anchor="middle" dominant-baseline="central" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="36" fill="#4A2D04" fill-opacity=".9">VJ</text>
 </svg>

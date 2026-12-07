@@ -1,6 +1,6 @@
 # Vzhled – svatba Valerie & Josef
 
-Podklad pro pozdější „podrobnější“ web. Vychází z předlohy (vínové pozadí, pudrová obálka, bílý papír, krasopis)
+Podklad pro pozdější „podrobnější“ web. Vychází z předlohy (bílý papír, krasopis), barvy proti ní prohozené: pudrové pozadí, vínová obálka, zlatá pečeť,
 a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 
 ## Údaje
@@ -14,17 +14,15 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 ## Barvy
 | role | hex | poznámka |
 |---|---|---|
-| pozadí | `#561018` | přesně `rgb(86, 16, 24)` |
-| pozadí hluboké | `#3D0A12` | stíny, tmavý okraj pečeti |
-| obálka (přední díl, chlopeň) | `#EAD5CD` | |
-| obálka 2 (boční díly) | `#E0C6BC` | pravý díl ztmavený o 8 % |
-| obálka 3 (vnitřek, rub chlopně) | `#D3B4A9` | |
-| pečeť | `#7B1828` → světlá `#A3303F` | radiální přechod, okraj `#3D0A12` |
+| pozadí | `#EAD5CD` | pudrová, jemná vinětace do vínové |
+| obálka (přední díl, chlopeň) | `#661521` | |
+| obálka 2 (boční díly) | `#561018` | `rgb(86, 16, 24)`; pravý díl ztmavený o 8 % |
+| obálka 3 (vnitřek, rub chlopně) | `#3D0A12` | |
+| pečeť | `#C79F4E` → světlá `#F6E0A0` | radiální přechod, okraj `#8A6526`, monogram `#4A2D04` |
 | zlato (linková kresba) | `#B48A3C`, světlé `#D9B76E` | |
 | papír (karta) | `#FFFDFB` | s jemným šumem |
-| papír (pozadí webu, sekce) | `#FBF8F4`, `#F4ECE5` | pro budoucí obsah |
 | text | `#141012` na kartě, `#241618` jinde | tlumený `#6A5356` |
-| akcent | `#5C1622` | |
+| akcent | `#5C1622` | nápověda pod obálkou, focus |
 
 Šum („papírová“ textura): SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý přes barvu.
 
@@ -35,7 +33,7 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 
 ## Motivy
 - Vinná réva (list, hrozen, úponky), zlatá linková kresba, tah 1.15, kulaté konce, `currentColor`.
-  - pozadí stránky: dva rohy, krytí .3
+  - pozadí stránky: dva rohy, krytí .55
   - vnitřek obálky: krytí .8
   - papír: dva rohy (vlevo nahoře, vpravo dole), krytí .17 (slabý motiv)
 - Papír má tenký zlatý rámeček 9 px od kraje (zlato 45 %).
