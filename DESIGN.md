@@ -1,6 +1,6 @@
 # Vzhled – svatba Valerie & Josef
 
-Podklad pro pozdější „podrobnější“ web. Vychází z předlohy (bílý papír, krasopis), barvy proti ní prohozené: pudrové pozadí, vínová obálka, zlatá pečeť,
+Podklad pro pozdější „podrobnější“ web. Vychází z předlohy (bílý papír, krasopis), barvy proti ní prohozené: béžové pozadí, vínová obálka, zlatá pečeť,
 a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 
 ## Údaje
@@ -14,15 +14,15 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 ## Barvy
 | role | hex | poznámka |
 |---|---|---|
-| pozadí | `#EAD5CD` | pudrová, jemná vinětace do vínové |
-| obálka (přední díl, chlopeň) | `#661521` | |
-| obálka 2 (boční díly) | `#561018` | `rgb(86, 16, 24)`; pravý díl ztmavený o 8 % |
-| obálka 3 (vnitřek, rub chlopně) | `#3D0A12` | |
+| pozadí | `#E6D8CD` | béžová, jemná vinětace do vínové |
+| obálka (přední díl, chlopeň) | `#540404` | |
+| obálka 2 (boční díly) | `#470303` | pravý díl ztmavený o 8 % |
+| obálka 3 (vnitřek, rub chlopně) | `#340202` | |
 | pečeť | `#C79F4E` → světlá `#F6E0A0` | radiální přechod, okraj `#8A6526`, monogram `#4A2D04` |
 | zlato (linková kresba) | `#B48A3C`, světlé `#D9B76E` | |
 | papír (karta) | `#FFFDFB` | s jemným šumem |
 | text | `#141012` na kartě, `#241618` jinde | tlumený `#6A5356` |
-| akcent | `#5C1622` | nápověda pod obálkou, focus |
+| akcent | `#540404` | nápověda pod obálkou, focus |
 
 Šum („papírová“ textura): SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý přes barvu.
 
@@ -33,7 +33,9 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 
 ## Motivy
 - Vinná réva (list, hrozen, úponky), zlatá linková kresba, tah 1.15, kulaté konce, `currentColor`.
-  - pozadí stránky: dva rohy, krytí .55
+  - pozadí stránky: réva v pravém horním rohu, krytí .55
+- kresba Vinařství Válkovi (`vinarstvi.webp`, průhledná, tahy `#540404`): panorama u spodní hrany, krytí .5;
+  na papíře ani na obálce není, ať to není přeplácané
   - vnitřek obálky: krytí .8
   - papír: dva rohy (vlevo nahoře, vpravo dole), krytí .17 (slabý motiv)
 - Papír má tenký zlatý rámeček 9 px od kraje (zlato 45 %).
