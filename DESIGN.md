@@ -45,8 +45,10 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 ## Rozměry a animace
 - obálka: šířka `min(92vw, 540px)`, výška 0,66 × šířka; chlopeň 0,6 × výška
 - pečeť: `clamp(60px, 15vw, 78px)`, sedí na špičce chlopně
-- otevření: chlopeň `rotateX(180deg)` 0,95 s; teprve pak papír vyjede z kapsy (1,5 s) a celek zároveň sjede dolů
-- papír začíná celý schovaný v kapse, je neprůhledný a `.card-slot` ho ořezává na spodní hraně obálky
+- otevření (celkem 1,65 s): chlopeň `rotateX(180deg)` 0,65 s; od 0,55 s papír vyjede z kapsy (1,1 s) a celek zároveň sjede dolů
+- zavřený papír je `visibility: hidden` a schovaný v kapse; `.card-slot` ho ořezává na spodní hraně obálky
+- přechody papíru a celku patří jen k `.is-open` (jinak se spouští i při změně velikosti okna)
+- otevřená chlopeň zajíždí 2 px za horní hranu obálky (proti proužku v ohybu)
 - easing: `cubic-bezier(.65, 0, .35, 1)` (chlopeň, papír i posun celku)
 
 ## Ikonka a náhled
