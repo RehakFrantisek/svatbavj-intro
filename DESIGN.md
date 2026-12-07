@@ -48,6 +48,8 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 - obálka: šířka `min(92vw, 540px)`, výška 0,66 × šířka; chlopeň 0,6 × výška
 - pečeť: `clamp(60px, 15vw, 78px)`, sedí na špičce chlopně
 - otevření (celkem 1,65 s): chlopeň `rotateX(180deg)` 0,65 s; od 0,55 s papír vyjede z kapsy (1,1 s) a celek zároveň sjede dolů
+- klikatelná je celá obálka (`.env__hit`), pečeť má hover efekt; po otevření se klikem na obálku zavře
+- zavírání: papír dovnitř 0,9 s, chlopeň od 0,75 s, pečeť od 1,35 s (třída `.is-closing`)
 - zavřený papír je `visibility: hidden` a schovaný v kapse; `.card-slot` ho ořezává na spodní hraně obálky
 - přechody papíru a celku patří jen k `.is-open` (jinak se spouští i při změně velikosti okna)
 - otevřená chlopeň zajíždí 2 px za horní hranu obálky (proti proužku v ohybu)

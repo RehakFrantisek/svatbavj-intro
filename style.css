@@ -62,7 +62,7 @@ h1, p { margin: 0; font-weight: 400; }
 .vine--r { right: -40px; top: -20px; transform: scaleX(-1) rotate(160deg); }
 
 /* kresba Vinařství Válkovi: panorama u spodní hrany, pod obálkou.
-   Šířka se řídí volným místem pod zavřenou obálkou, aby nezasahovala do nápovědy. */
+   Šířka se řídí volným místem pod zavřenou obálkou, aby nezasahovala do obálky. */
 .venue {
   position: fixed;
   left: 50%;
@@ -247,7 +247,7 @@ h1, p { margin: 0; font-weight: 400; }
 .seal svg { width: 100%; height: 100%; }
 
 .seal--btn {
-  z-index: 5;
+  z-index: 7;
   bottom: calc(var(--eh) * .4 - var(--s) * .42);
   padding: 0;
   border: 0;
@@ -260,30 +260,40 @@ h1, p { margin: 0; font-weight: 400; }
 .seal--btn::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; } /* větší dotykový cíl */
 .seal--btn:hover { transform: scale(1.05) rotate(-4deg); }
 .seal--btn:active { transform: scale(.96); }
-.seal--btn:focus-visible { border-radius: 50%; }
+.env__hit:focus-visible ~ .seal--btn { transform: scale(1.05) rotate(-4deg); }
 .is-open .seal--btn { opacity: 0; transform: scale(1.25); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
 
 /* zlomená pečeť na rubu otevřené chlopně */
 .seal--back { bottom: calc(var(--s) * -.42); transform: rotateX(180deg); backface-visibility: hidden; opacity: .96; }
 
-.hint {
+/* ================================================= KLIKACÍ PLOCHA A ZAVÍRÁNÍ */
+.env__hit {
   position: absolute;
-  top: calc(100% + 1.4rem);
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-style: italic;
-  font-size: 1.05rem;
-  letter-spacing: .02em;
-  color: var(--akcent);
-  transition: opacity .4s ease;
-  animation: hint 2.6s ease-in-out infinite;
+  inset: auto 0 0 0;
+  height: var(--eh);
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.is-open .hint { opacity: 0; animation: none; }
-@keyframes hint { 50% { opacity: .7; } }
+.env__hit span { position: absolute; inset: 0; }
+/* otevřeno: klikat jde jen na viditelnou obálku, ne na papír */
+.is-open .env__hit { pointer-events: none; }
+.is-open .env__hit span {
+  pointer-events: auto;
+  clip-path: polygon(0 0, 6% 0, 6% 37%, 50% 63%, 94% 37%, 94% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* zavírání v opačném pořadí: papír zajede dovnitř, pak se přiklopí chlopeň a naskočí pečeť */
+.letter.is-closing { transition: transform .9s var(--ease-io); }
+.is-closing .card { transition: transform .9s var(--ease-io), visibility 0s linear .9s; }
+.is-closing .env__flap { transition: transform .65s var(--ease-io) .75s, z-index 0s linear 1.08s; }
+.is-closing .seal--btn { transition: transform .25s var(--ease-out), opacity .3s ease 1.35s; }
 
 /* bez JS: papír rovnou venku, bez pečeti */
-.no-js .seal--btn, .no-js .hint { display: none; }
+.no-js .seal--btn, .no-js .env__hit { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .letter, .letter * { transition: none !important; animation: none !important; }
