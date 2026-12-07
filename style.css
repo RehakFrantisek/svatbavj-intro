@@ -1,0 +1,252 @@
+/* svatbavj.cz – úvodní pozvánka (obálka s pečetí, ze které vyjede papír).
+   Barvy = paleta „vino“ ze šablony Vínová obálka, pozadí přesně rgb(86, 16, 24). */
+
+:root {
+  --pozadi: #561018;
+  --pozadi-hluboke: #3D0A12;
+  --obalka: #EAD5CD;
+  --obalka-2: #E0C6BC;
+  --obalka-3: #D3B4A9;
+  --zlato: #B48A3C;
+  --zlato-svetle: #D9B76E;
+  --papir: #FBF8F4;
+  --karta: #FFFDFB;
+  --akcent: #5C1622;
+  --text: #241618;
+
+  --script: 'Pinyon Script', cursive;
+  --display: 'Cormorant Garamond', 'EB Garamond', Garamond, serif;
+  --serif: 'EB Garamond', Garamond, 'Times New Roman', serif;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --ew: min(92vw, 540px);          /* šířka obálky */
+  --eh: calc(var(--ew) * .66);     /* výška obálky */
+  --ease-out: cubic-bezier(.22, .9, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--serif);
+  color: var(--text);
+  background:
+    radial-gradient(120% 80% at 50% 40%, transparent 40%, rgb(0 0 0 / .28) 100%),
+    var(--pozadi) var(--noise);
+  -webkit-font-smoothing: antialiased;
+}
+svg { display: block; }
+h1, p { margin: 0; font-weight: 400; }
+:focus-visible { outline: 2px solid var(--zlato-svetle); outline-offset: 4px; }
+
+.scene {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 0 4.5rem;
+  overflow: hidden;
+}
+
+/* réva v rozích pozadí */
+.vine {
+  position: absolute;
+  width: clamp(170px, 26vw, 340px);
+  aspect-ratio: 240 / 300;
+  color: var(--zlato);
+  opacity: .3;
+  pointer-events: none;
+}
+.vine--l { left: -40px; bottom: -30px; transform: rotate(14deg); }
+.vine--r { right: -40px; top: -20px; transform: scaleX(-1) rotate(160deg); }
+
+/* ================================================= OBÁLKA */
+.letter {
+  --lift: 0px;
+  position: relative;
+  width: var(--ew);
+  margin-top: max(0px, calc(var(--eh) * .6 + 46px - var(--lift)));
+  perspective: 1400px;
+  transform: translateY(calc(max(var(--lift), var(--eh) * .6 + 46px) * -.5));
+  transition: transform 1.1s var(--ease-io) .35s;
+}
+.letter.is-open { transform: none; }
+.letter.is-static, .letter.is-static * { transition: none !important; }
+
+.env__back {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--eh);
+  border-radius: 6px;
+  background: var(--obalka-3) var(--noise);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / .55), 0 8px 18px -8px rgb(0 0 0 / .35);
+  overflow: hidden;
+  z-index: 1;
+}
+.env__liner { position: absolute; width: 46%; left: 27%; top: -6%; color: var(--zlato); opacity: .8; }
+
+/* ================================================= PAPÍR */
+.card {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  margin: 0 auto calc(var(--eh) * .09);
+  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .56);
+  text-align: center;
+  color: #141012;
+  background: var(--karta) var(--noise);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 12px 28px -12px rgb(0 0 0 / .35);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(calc(var(--eh) * .42)) scale(.97);
+  transition: transform 1.15s var(--ease-out) .55s, opacity .5s ease .55s;
+}
+.is-open .card { opacity: 1; transform: none; }
+.card:focus { outline: none; }
+
+/* tenký zlatý rámeček */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid color-mix(in srgb, var(--zlato) 45%, transparent);
+  pointer-events: none;
+}
+
+/* slabý motiv v pozadí papíru */
+.card__motif {
+  position: absolute;
+  width: 58%;
+  aspect-ratio: 240 / 300;
+  color: var(--zlato);
+  opacity: .17;
+  pointer-events: none;
+}
+.card__motif--tl { left: -14%; top: -10%; transform: rotate(150deg); }
+.card__motif--br { right: -14%; bottom: -6%; transform: rotate(-24deg); }
+.card > :not(.card__motif) { position: relative; }
+
+.card__names {
+  font-family: var(--script);
+  font-size: clamp(2.5rem, 10.5vw, 4rem);
+  line-height: 1.05;
+  margin-bottom: .2em;
+}
+.card__amp { font-size: .8em; padding: 0 .06em; }
+.card__date {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 8vw, 2.7rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  margin-bottom: .55em;
+}
+.card__date .bar { display: inline-block; margin: 0 .04em; transform: translateY(-.04em) scaleY(1.1); }
+.card__place {
+  font-family: var(--display);
+  font-size: clamp(.9rem, 3.4vw, 1.1rem);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 1em;
+}
+.card__text {
+  font-style: italic;
+  font-size: clamp(1rem, 3.8vw, 1.1rem);
+  line-height: 1.45;
+  max-width: 26em;
+  margin: 0 auto;
+  color: #2a2023;
+  text-wrap: pretty;
+}
+
+/* ================================================= KAPSA A CHLOPEŇ */
+.env__pocket {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: var(--eh);
+  z-index: 3;
+  filter: drop-shadow(0 -1px 1.5px rgb(0 0 0 / .14));
+  pointer-events: none;
+}
+.pk-side { fill: var(--obalka-2); }
+.pk-side--r { fill: color-mix(in srgb, var(--obalka-2) 92%, #000); }
+.pk-bottom { fill: var(--obalka); }
+
+.env__flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(var(--eh) * .6);
+  bottom: calc(var(--eh) * .4);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  z-index: 4;
+  transition: transform .95s var(--ease-io), z-index 0s linear .48s;
+}
+.is-open .env__flap { transform: rotateX(180deg); z-index: 0; }
+.flap__front, .flap__back {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%);
+  backface-visibility: hidden;
+}
+.flap__front { background: linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / .05)), var(--obalka) var(--noise); }
+.flap__back { transform: rotateY(180deg); background: var(--obalka-3) var(--noise); }
+
+/* ================================================= PEČEŤ */
+.seal {
+  --s: clamp(60px, 15vw, 78px);
+  position: absolute;
+  width: var(--s);
+  aspect-ratio: 1;
+  left: 50%;
+  margin-left: calc(var(--s) / -2);
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));
+}
+.seal svg { width: 100%; height: 100%; }
+.seal__mono { font-family: var(--script); font-size: 30px; }
+
+.seal--btn {
+  z-index: 5;
+  bottom: calc(var(--eh) * .4 - var(--s) * .42);
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .25s var(--ease-out), opacity .35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.seal--btn::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; } /* větší dotykový cíl */
+.seal--btn:hover { transform: scale(1.05) rotate(-4deg); }
+.seal--btn:active { transform: scale(.96); }
+.seal--btn:focus-visible { border-radius: 50%; }
+.is-open .seal--btn { opacity: 0; transform: scale(1.25); pointer-events: none; visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility 0s .3s; }
+
+/* zlomená pečeť na rubu otevřené chlopně */
+.seal--back { bottom: calc(var(--s) * -.42); transform: rotateX(180deg); backface-visibility: hidden; opacity: .96; }
+
+.hint {
+  position: absolute;
+  top: calc(100% + 1.4rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.05rem;
+  letter-spacing: .02em;
+  color: color-mix(in srgb, var(--papir) 80%, transparent);
+  transition: opacity .4s ease;
+  animation: hint 2.6s ease-in-out infinite;
+}
+.is-open .hint { opacity: 0; animation: none; }
+@keyframes hint { 50% { opacity: .55; } }
+
+/* bez JS: papír rovnou venku, bez pečeti */
+.no-js .seal--btn, .no-js .hint { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter, .letter * { transition: none !important; animation: none !important; }
+}
