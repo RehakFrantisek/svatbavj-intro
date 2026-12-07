@@ -46,12 +46,13 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
   Kdyby se měly použít květy, nakreslit je jako vlastní SVG ve stejném stylu.
 
 ## Rozměry a animace
-- obálka: šířka `min(92vw, 540px)`, výška 0,66 × šířka; chlopeň 0,6 × výška
+- obálka: šířka `min(92vw, 540px)`, výška 0,66 × šířka; chlopeň 0,64 × výška se zaoblenou širokou špičkou
 - pečeť: `clamp(60px, 15vw, 78px)`, sedí na špičce chlopně
 - otevření (celkem 1,65 s): chlopeň `rotateX(180deg)` 0,65 s; od 0,55 s papír vyjede z kapsy (1,1 s) a celek zároveň sjede dolů
 - klikatelná je celá obálka (`.env__hit`), pečeť má hover efekt; po otevření se klikem na obálku nebo papír zavře
 - zavírání: papír dovnitř 0,9 s, chlopeň od 0,75 s, pečeť od 1,35 s (třída `.is-closing`)
 - boční díly kapsy vedou z horních rohů (otvor je celý pod chlopní, zavřená obálka neukazuje vnitřek)
+- otvor má rovné dno ve 48 % výšky (x 35–65 %), tam navazuje spodní díl s rovnou horní hranou; podle náčrtu páru
 - réva: v rohu stránky a na papíře větev `#vetev` (visí dolů), hrozen `#strapec` generuje `tools/hrozen.py`
 - zavřený papír je `visibility: hidden` a schovaný v kapse; `.card-slot` ho ořezává na spodní hraně obálky
 - přechody papíru a celku patří jen k `.is-open` (jinak se spouští i při změně velikosti okna)

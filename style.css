@@ -81,9 +81,9 @@ h1, p { margin: 0; font-weight: 400; }
   --lift: 0px;
   position: relative;
   width: var(--ew);
-  margin-top: max(0px, calc(var(--eh) * .6 + 46px - var(--lift)));
+  margin-top: max(0px, calc(var(--eh) * .64 + 46px - var(--lift)));
   perspective: 1400px;
-  transform: translateY(calc(max(var(--lift), var(--eh) * .6 + 46px) * -.5 - 7svh));
+  transform: translateY(calc(max(var(--lift), var(--eh) * .64 + 46px) * -.5 - 7svh));
 }
 .letter.is-open { transform: none; transition: transform 1.1s var(--ease-io) .55s; }
 .letter.is-static, .letter.is-static * { transition: none !important; }
@@ -113,7 +113,7 @@ h1, p { margin: 0; font-weight: 400; }
   position: relative;
   width: 88%;
   margin: 0 auto calc(var(--eh) * .09);
-  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .74);
+  padding: clamp(1.6rem, 6vw, 2.4rem) clamp(1.1rem, 5vw, 2.2rem) calc(var(--eh) * .68);
   text-align: center;
   color: #141012;
   background: var(--karta) var(--noise);
@@ -194,14 +194,14 @@ h1, p { margin: 0; font-weight: 400; }
 .pk-side { fill: var(--obalka-2); }
 .pk-bottom { fill: var(--obalka); }
 /* světlá hrana přehybu */
-.env__pocket .pk-bottom, .env__pocket polyline, .flap__edge polyline { stroke: rgb(255 220 200 / .13); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.env__pocket .pk-bottom, .env__pocket .pk-edge, .flap__edge polyline { stroke: rgb(255 220 200 / .13); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 .flap__edge { position: absolute; inset: 0; width: 100%; height: 100%; }
-.env__pocket polyline { fill: none; }
+.env__pocket .pk-edge { fill: none; }
 .flap__edge polyline { fill: none; stroke-width: 2.4px; }
 
 /* textura přes kapsu: tvarem odpovídá cestám v .env__pocket */
 .env__grain {
-  --kapsa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 50 42 50 60 0 100Z'/%3E%3Cpath d='M100 0 50 42 50 60 100 100Z'/%3E%3Cpath d='M0 100 46 55Q50 51 54 55L100 100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  --kapsa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 33 45.3Q35 48 38 48L62 48Q65 48 67 45.3L100 0 100 100 0 100Z'/%3E%3Cpath d='M0 100 33 51Q35 48 38 48L62 48Q65 48 67 51L100 100Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
   position: absolute;
   inset: auto 0 0 0;
   height: var(--eh);
@@ -217,8 +217,8 @@ h1, p { margin: 0; font-weight: 400; }
   position: absolute;
   left: 0;
   width: 100%;
-  height: calc(var(--eh) * .6);
-  bottom: calc(var(--eh) * .4);
+  height: calc(var(--eh) * .64);
+  bottom: calc(var(--eh) * .36);
   z-index: 3;
   overflow: visible;
   pointer-events: none;
@@ -234,8 +234,8 @@ h1, p { margin: 0; font-weight: 400; }
   position: absolute;
   left: 0;
   width: 100%;
-  height: calc(var(--eh) * .6);
-  bottom: calc(var(--eh) * .4);
+  height: calc(var(--eh) * .64);
+  bottom: calc(var(--eh) * .36);
   transform-origin: 50% 0;
   transform-style: preserve-3d;
   z-index: 4;
@@ -246,7 +246,7 @@ h1, p { margin: 0; font-weight: 400; }
 .flap__front, .flap__back {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 2px, 53% 97%, 50% 100%, 47% 97%, 0 2px);   /* 2px na plnou šířku = ty, co po otevření zajedou za obálku */
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 60% 90%, 57% 95%, 54% 98.5%, 50% 100%, 46% 98.5%, 43% 95%, 40% 90%, 0 2px);   /* 2px na plnou šířku = ty, co po otevření zajedou za obálku */
   backface-visibility: hidden;
 }
 .flap__front { background: var(--papirovina), linear-gradient(165deg, rgb(255 225 205 / .09), transparent 45%, rgb(0 0 0 / .12)), var(--obalka); }
@@ -266,7 +266,7 @@ h1, p { margin: 0; font-weight: 400; }
 
 .seal--btn {
   z-index: 7;
-  bottom: calc(var(--eh) * .4 - var(--s) * .42);
+  bottom: calc(var(--eh) * .37 - var(--s) * .42);
   padding: 0;
   border: 0;
   background: none;
@@ -301,7 +301,7 @@ h1, p { margin: 0; font-weight: 400; }
 .is-open .env__hit { pointer-events: none; }
 .is-open .env__hit span {
   pointer-events: auto;
-  clip-path: polygon(0 0, 6% 5%, 50% 42%, 94% 5%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 35% 48%, 65% 48%, 100% 0, 100% 100%, 0 100%);
 }
 
 /* zavírání v opačném pořadí: papír zajede dovnitř, pak se přiklopí chlopeň a naskočí pečeť */
