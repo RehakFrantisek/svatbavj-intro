@@ -201,7 +201,7 @@ h1, p { margin: 0; font-weight: 400; }
 .flap__front, .flap__back {
   position: absolute;
   inset: 0;
-  clip-path: polygon(0 0, 100% 0, 53% 97%, 50% 100%, 47% 97%);
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 53% 97%, 50% 100%, 47% 97%, 0 2px);   /* 2px na plnou šířku = ty, co po otevření zajedou za obálku */
   backface-visibility: hidden;
 }
 .flap__front { background: linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / .05)), var(--obalka) var(--noise); }
