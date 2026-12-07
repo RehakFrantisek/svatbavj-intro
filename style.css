@@ -79,7 +79,7 @@ h1, p { margin: 0; font-weight: 400; }
   position: absolute;
   inset: auto 0 0 0;
   height: var(--eh);
-  border-radius: 6px;
+  border-radius: 0 0 6px 6px;      /* nahoře ostré, navazuje na ně chlopeň */
   background: var(--obalka-3) var(--noise);
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / .55), 0 8px 18px -8px rgb(0 0 0 / .35);
   overflow: hidden;
