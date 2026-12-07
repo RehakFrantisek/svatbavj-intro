@@ -36,7 +36,7 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 
 ## Motivy
 - Vinná réva (list, hrozen, úponky), zlatá rytinová kresba, tahy 0.4–0.85, kulaté konce, `currentColor`.
-  - pozadí stránky: réva v pravém horním rohu, krytí .75
+  - pozadí stránky: réva v pravém horním rohu, krytí .75; na mobilu (≤ 600 px) 96 % šířky, zajíždí za obálku a papír
 - kresba Vinařství Válkovi (`vinarstvi.webp`, průhledná, tahy `#540404`): panorama u spodní hrany, krytí .5;
   na papíře ani na obálce není, ať to není přeplácané
   - vnitřek obálky: krytí .8
