@@ -18,7 +18,7 @@ a z palety `vino` šablony `templates/vinna-obalka` v repu wedding-web.
 | obálka (přední díl, chlopeň) | `#540404` | |
 | obálka 2 (boční díly) | `#470303` | pravý díl ztmavený o 8 % |
 | obálka 3 (vnitřek, rub chlopně) | `#340202` | |
-| pečeť | `#C79F4E` → světlá `#F6E0A0` | radiální přechod, okraj `#8A6526`, monogram `#4A2D04` |
+| pečeť | `#C4A048` (stín `#704C14`, světlo `#FCE8AA`) | nasvícený reliéf z `tools/pecet.py` |
 | zlato (linková kresba) | `#B48A3C`, světlé `#D9B76E` | |
 | papír (karta) | `#FFFDFB` | s jemným šumem |
 | text | `#141012` na kartě, `#241618` jinde | tlumený `#6A5356` |
@@ -29,7 +29,7 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
 
 ## Písma (Google Fonts)
 - **Andasia** (Din Studio, jen osobní použití) – jména a monogram na pečeti. Na web jdou jen obrázky
-  `jmena.webp`, `monogram*.webp` z `tools/jmena.py`; soubor fontu se do repa necommituje
+  `jmena.webp`, `monogram.webp` z `tools/jmena.py`; soubor fontu se do repa necommituje
 - **Cormorant Garamond** 400/500 – datum (lining čísla), místo verzálkami s prostrkáním .2em
 - **EB Garamond** (i kurzíva) – běžný text, text na papíře kurzívou
 
