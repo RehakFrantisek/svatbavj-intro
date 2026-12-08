@@ -261,7 +261,7 @@ def vetev():
 
 
 def reva():
-    """viewBox 240 × 300: réva stoupá zdola, hrozen visí vpravo."""
+    """viewBox 240 × 304 (od y = -4, ať horní lístek není seříznutý): réva stoupá zdola, hrozen visí vpravo."""
     d = [uponek(104, 150, 200, 1.1), uponek(128, 62, -20, 1.0), uponek(112, 252, 160, .9, -1),
          stonek([(116, 304), (108, 252), (122, 200), (104, 148), (102, 98), (124, 56), (134, 30)], 8, 1.6),
          stonek([(109, 218), (92, 208), (76, 194)], 2.8, 1.6, False),
@@ -283,7 +283,7 @@ def symbol(jmeno, box, obsah):
 
 
 random.seed(8)
-novy = symbol('reva', '0 0 240 300', reva())
+novy = symbol('reva', '0 -4 240 304', reva())
 random.seed(21)
 novy += '\n    <!-- větev do rohu: roste zprava, listy a hrozen visí dolů -->\n    ' + symbol('vetev', '0 0 300 230', vetev())
 

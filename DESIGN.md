@@ -39,7 +39,7 @@ Ostatní šum: SVG `feTurbulence`, baseFrequency .85, alfa .055, překrytý pře
   - pozadí stránky: réva v pravém horním rohu, krytí .75; na mobilu (≤ 600 px) 76 % šířky, může zajíždět za obálku a papír
 - kresba Vinařství Válkovi (`vinarstvi.webp`, průhledná, tahy `#540404`): panorama u spodní hrany, krytí .5;
   na papíře ani na obálce není, ať to není přeplácané
-  - vnitřek obálky: krytí .8
+  - vnitřek obálky: krytí .8, celá pod horní hranou (4 % shora, výška 50 % obálky), spodek zajíždí do kapsy
   - papír: dva rohy (vlevo nahoře, vpravo dole), krytí .17 (slabý motiv)
 - Papír má tenký zlatý rámeček 9 px od kraje (zlato 45 %).
 - Předloha má ve vnitřku obálky zlaté tulipány/květy; tady je místo nich réva (konzistentní se šablonou).

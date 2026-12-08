@@ -101,7 +101,8 @@ h1, p { margin: 0; font-weight: 400; }
   overflow: hidden;
   z-index: 1;
 }
-.env__liner { position: absolute; width: 46%; left: 27%; top: -6%; color: var(--zlato); opacity: .8; }
+/* celá kresba pod horní hranou (nahoře se ořezává), dole zajíždí do kapsy */
+.env__liner { position: absolute; width: 46%; height: 50%; left: 27%; top: 4%; color: var(--zlato); opacity: .8; }
 
 /* ================================================= PAPÍR */
 /* ořez na spodní hraně obálky, aby papír nikdy nepřečuhoval pod ní (nahoru a do stran neřeže) */
